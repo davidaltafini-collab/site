@@ -1,0 +1,2338 @@
+/* ============================================
+   CSS Variables & Design Tokens
+   ============================================ */
+:root {
+    /* Colors */
+    --color-primary-blue: #005499;
+    --color-secondary-blue: #00437e;
+    --color-accent-yellow: #FFD700;
+    --color-accent-pink: #FF1654;
+    --color-accent-purple: #7B3F8C;
+    --color-text-white: #FFFFFF;
+    --color-text-dark: #0D4A7A;
+
+    /* Typography */
+    --font-family-base: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-size-hero-title: clamp(56px, 6vw, 80px);
+    --font-size-hero-subtitle: clamp(24px, 2.5vw, 48px);
+    --font-size-body: 48px;
+    --font-size-badge: 16px;
+    --font-size-feature: 30px;
+    --font-weight-regular: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --line-height-tight: 1.1;
+    --line-height-normal: 1.5;
+
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 32px;
+    --spacing-xl: 48px;
+    --spacing-2xl: 64px;
+
+    /* Layout */
+    --container-max-width: 1440px;
+    --nav-height: 80px;
+
+    /* Effects */
+    --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --shadow-large: 0 12px 40px rgba(0, 0, 0, 0.2);
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+    --border-radius-full: 50%;
+
+    /* Debug */
+    --debug-outlines: 0;
+    /* Setează la 1 pentru a activa contururile placeholder-elor */
+}
+
+/* ============================================
+   Reset & Base Styles
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-white);
+    overflow-x: hidden;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s ease;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* ============================================
+   Hero Section
+   ============================================ */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 50%, var(--color-secondary-blue), var(--color-primary-blue));
+    overflow: hidden;
+    padding: 100px var(--spacing-md) 0;
+    /* Padding top pentru navbar */
+}
+
+/* Navigation */
+.hero-nav {
+    display: none;
+    /* Sau șterge complet din HTML */
+}
+
+/* Logo Placeholder - top left, ~60×80px */
+.logo-placeholder {
+    width: 60px;
+    height: 80px;
+    /* TODO: înlocuiește cu imaginea logo-ului (fulger P) */
+    outline: calc(var(--debug-outlines) * 2px) dashed rgba(255, 215, 0, 0.5);
+}
+
+.nav-menu {
+    display: flex;
+    gap: var(--spacing-xl);
+}
+
+.nav-menu a {
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-white);
+    position: relative;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent-yellow);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+/* Hero Container - main content grid */
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--spacing-2xl);
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    align-items: center;
+    padding-top: var(--spacing-md);
+    min-height: calc(100vh - var(--nav-height));
+}
+
+/* ============================================
+   Left Content Area
+   ============================================ */
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+/* Badge: Preturi Mici - positioned near title */
+.badge-preturi {
+    position: absolute;
+    top: 20px;
+    right: -60px;
+    width: 140px;
+    height: 140px;
+    background: var(--color-accent-pink);
+    border-radius: var(--border-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-medium);
+    transform: rotate(-5deg);
+    animation: float 3s ease-in-out infinite;
+}
+
+.badge-preturi .badge-text {
+    font-size: 15px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-white);
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* Main Title - large yellow text */
+.hero-title {
+    font-size: var(--font-size-hero-title);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-accent-yellow);
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--spacing-lg);
+    text-transform: capitalize;
+    letter-spacing: -1px;
+}
+
+/* Subtitle - white text below title */
+.hero-subtitle {
+    font-size: var(--font-size-hero-subtitle);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-white);
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Divider - thin horizontal line */
+.hero-divider {
+    width: 220px;
+    height: 2px;
+    background: var(--color-text-white);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Tagline - smaller white text */
+.hero-tagline {
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-white);
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--spacing-xl);
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    width: 240px;
+    height: 48px;
+    padding: 0;
+    background: var(--color-accent-pink);
+    border-radius: 50px;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--color-text-white);
+    box-shadow: var(--shadow-large);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 48px rgba(255, 22, 84, 0.4);
+}
+
+.cta-button:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   Right Visual Area
+   ============================================ */
+.hero-visual {
+    position: relative;
+    height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Main Hero Image Placeholder - electrician figure, centered ~480×600px */
+.hero-image-main {
+    position: relative;
+    width: 700px;
+    height: 750px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: calc(var(--debug-outlines) * 2px) dashed rgba(255, 215, 0, 0.5);
+}
+
+.hero-image-main img {
+    width: 190%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    max-width: none;
+    margin-right: 700px;
+    margin-bottom: 50px;
+}
+
+/* ============================================
+   Feature Badges (Icon + Text)
+   ============================================ */
+.feature-badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    z-index: 3;
+}
+
+.feature-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: var(--border-radius-md);
+    /* TODO: înlocuiește cu icon/imagine */
+    outline: calc(var(--debug-outlines) * 2px) dashed rgba(255, 215, 0, 0.5);
+}
+
+.feature-text-1 {
+    font-size: var(--font-size-feature);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-white);
+    line-height: 1.2;
+    margin-right: 48px;
+    margin-top: -40px;
+}
+
+.feature-text-2 {
+    font-size: var(--font-size-feature);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-white);
+    line-height: 1.2;
+    margin-right: 90px;
+    margin-top: 40px;
+}
+
+.feature-text-3 {
+    font-size: var(--font-size-feature);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-white);
+    line-height: 1.2;
+    margin-right: 20px;
+    margin-bottom: -60px;
+}
+
+/* Badge 1: Interventii Rapide - top right with lightning icon */
+.feature-badge-1 {
+    top: 40px;
+    right: 0;
+}
+
+.feature-icon-lightning {}
+
+/* Badge 2: Pret Corect - middle right with coin icon */
+.feature-badge-2 {
+    top: 240px;
+    right: 20px;
+}
+
+.feature-icon-coin {}
+
+/* Badge 3: Solutii Inteligente - bottom right with bulb icon */
+.feature-badge-3 {
+    bottom: 80px;
+    right: 30px;
+}
+
+.feature-icon-bulb {}
+
+/* ============================================
+   Bottom Badge: Garantie
+   ============================================ */
+.badge-garantie {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) rotate(3deg);
+    width: 160px;
+    height: 100px;
+    background: var(--color-accent-pink);
+    border-radius: 60% 40% 50% 50% / 40% 50% 50% 60%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-medium);
+    z-index: 3;
+    animation: float 4s ease-in-out infinite;
+}
+
+.badge-garantie .badge-text {
+    font-size: 15px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-white);
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* ============================================
+   Decorative Elements
+   ============================================ */
+/* Abstract organic shapes scattered around */
+.deco-shape {
+    position: absolute;
+    background: var(--color-accent-purple);
+    opacity: 0.6;
+    border-radius: 40% 60% 50% 50%;
+    outline: calc(var(--debug-outlines) * 1px) dashed rgba(123, 63, 140, 0.8);
+    animation: float 6s ease-in-out infinite;
+}
+
+.deco-shape-1 {
+    width: 100px;
+    height: 100px;
+    top: 60px;
+    left: 200px;
+    animation-delay: 0s;
+}
+
+.deco-shape-2 {
+    width: 80px;
+    height: 80px;
+    top: 180px;
+    left: 120px;
+    background: var(--color-accent-pink);
+    opacity: 0.5;
+    animation-delay: 1s;
+}
+
+.deco-shape-3 {
+    width: 70px;
+    height: 70px;
+    bottom: 200px;
+    left: 150px;
+    background: var(--color-accent-purple);
+    opacity: 0.4;
+    animation-delay: 2s;
+}
+
+.deco-shape-4 {
+    width: 90px;
+    height: 90px;
+    bottom: 120px;
+    right: 200px;
+    background: var(--color-accent-purple);
+    opacity: 0.5;
+    animation-delay: 1.5s;
+}
+
+/* Lightning bolt decorative elements - red/pink zig-zag patterns */
+.deco-lightning {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    outline: calc(var(--debug-outlines) * 1px) dashed rgba(255, 22, 84, 0.6);
+    /* TODO: înlocuiește cu SVG/imagine fulger decorativ roșu */
+}
+
+.deco-lightning-1 {
+    top: 120px;
+    right: 180px;
+    transform: rotate(15deg);
+}
+
+.deco-lightning-2 {
+    bottom: 280px;
+    left: 80px;
+    transform: rotate(-20deg);
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(var(--rotate-start, 0deg));
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(var(--rotate-end, 5deg));
+    }
+}
+
+.badge-preturi {
+    --rotate-start: -5deg;
+    --rotate-end: 0deg;
+}
+
+.badge-garantie {
+    --rotate-start: 3deg;
+    --rotate-end: -2deg;
+}
+
+/* ============================================
+   Experience Section
+   ============================================ */
+.experience-section {
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, var(--color-secondary-blue), var(--color-primary-blue));
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-2xl) var(--spacing-md);
+}
+
+.experience-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    align-items: center;
+    width: 100%;
+}
+
+/* ============================================
+   Left Visual Area
+   ============================================ */
+.experience-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+}
+
+.experience-image-main {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* TODO: înlocuiește cu imaginea firelor/prize/bec */
+    outline: calc(var(--debug-outlines) * 2px) dashed rgba(255, 215, 0, 0.5);
+}
+
+.experience-image-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* ============================================
+   Right Content Area
+   ============================================ */
+.experience-content {
+    position: relative;
+    z-index: 2;
+    padding-left: var(--spacing-xl);
+}
+
+/* Small Label */
+.experience-label {
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-white);
+    margin-bottom: var(--spacing-sm);
+    position: relative;
+    display: inline-block;
+}
+
+.experience-label::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--color-text-white);
+}
+
+/* Main Title */
+.experience-title {
+    font-size: clamp(48px, 5vw, 96px);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-text-white);
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--spacing-lg);
+    letter-spacing: -1px;
+}
+
+/* Description Text */
+.experience-description {
+    font-size: clamp(16px, 1.5vw, 20px);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-white);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-xl);
+    max-width: 560px;
+}
+
+/* Action Buttons Container */
+.experience-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+/* Play Button - Circular Pink */
+.play-button {
+    width: 80px;
+    height: 80px;
+    background: var(--color-accent-pink);
+    border-radius: var(--border-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-large);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex-shrink: 0;
+}
+
+.play-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 16px 48px rgba(255, 22, 84, 0.4);
+}
+
+.play-button:active {
+    transform: scale(1.05);
+}
+
+.play-icon {
+    font-size: 28px;
+    color: var(--color-text-white);
+    margin-left: 4px;
+}
+
+/* Phone Button - Large Pink Pill */
+.phone-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 48px;
+    min-width: 280px;
+    height: 72px;
+    background: var(--color-accent-pink);
+    border-radius: 50px;
+    font-size: 32px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-white);
+    text-decoration: none;
+    box-shadow: var(--shadow-large);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.phone-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 48px rgba(255, 22, 84, 0.4);
+    opacity: 1;
+}
+
+.phone-button:active {
+    transform: translateY(0);
+}
+
+/* ====================================================================== */
+/*  Program flexibil section styles                                        */
+
+/* Section wrapper */
+.schedule-section {
+    background: radial-gradient(ellipse at center, var(--color-secondary-blue), var(--color-primary-blue));
+    padding: var(--spacing-2xl) 0 var(--spacing-2xl);
+    text-align: center;
+    color: var(--color-text-white);
+}
+
+/* Container to center content and constrain width */
+.schedule-container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* Small label above the main title */
+.schedule-label {
+    font-size: 16px;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 1px;
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+}
+
+/* Main schedule title */
+.schedule-title {
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1.1;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent-yellow);
+}
+
+/* Supporting text under the title */
+.schedule-text {
+    font-size: 18px;
+    line-height: var(--line-height-tight);
+    max-width: 650px;
+    margin: 0 auto var(--spacing-xl);
+    color: var(--color-text-white);
+}
+
+/* Flex container for the booking options */
+.schedule-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xl);
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Individual option card (cercul mare) */
+.schedule-option {
+    position: relative;
+    width: 340px;
+    /* ↔ mărimea cercului */
+    height: 340px;
+    /* ↕ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    /* textul sub cerc */
+    text-align: center;
+}
+
+/* Circular background behind each option */
+.schedule-option .option-circle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    z-index: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05)),
+        radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Wrapper pentru imagine, centrat independent în cerc */
+.schedule-option .option-image {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 70%;
+    /* partea de sus a cercului ocupată de imagine */
+    margin-bottom: 40px;
+}
+
+/* Imaginea laptop / telefon – AICI SCHIMBI DIMENSIUNEA */
+.schedule-option .option-image img {
+    width: 700%;
+    /* crește la 80-90% dacă vrei mai mare */
+    height: auto;
+    display: block;
+}
+
+/* Option titles */
+.schedule-option h3 {
+    margin-top: 0;
+    font-size: 50px;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-white);
+    z-index: 1;
+    margin-bottom: -70px;
+}
+
+/* Separator text between options */
+.sau {
+    font-size: 30px;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-white);
+}
+
+/* CTA button */
+.schedule-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 36px;
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-dark);
+    background: var(--color-accent-yellow);
+    border-radius: 50px;
+    box-shadow: var(--shadow-large);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.schedule-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 48px rgba(255, 215, 0, 0.4);
+}
+
+.schedule-btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive mic, ca să nu explodeze pe telefon */
+@media (max-width: 768px) {
+    .schedule-option {
+        width: 260px;
+        height: 260px;
+    }
+
+    .schedule-option .option-image img {
+        width: 70%;
+    }
+
+    .schedule-options {
+        gap: var(--spacing-lg);
+    }
+}
+
+/* ===================== SMART HOME / PANOU SECTION ===================== */
+
+/* ===================== SMART HOME / PANOU SECTION ===================== */
+
+.smart-section {
+    background: var(--color-primary-blue);
+    color: var(--color-text-white);
+    padding: 100px var(--spacing-lg) 120px;
+}
+
+.smart-container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2xl);
+}
+
+/* --------- TEXT --------- */
+
+.smart-text {
+    flex: 1 1 50%;
+}
+
+.smart-kicker {
+    font-size: 26px;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.smart-kicker::after {
+    content: "";
+    display: block;
+    width: 150px;
+    height: 3px;
+    background: #ffffff;
+    margin-top: 8px;
+}
+
+.smart-title {
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin: 18px 0 36px;
+}
+
+/* CTA */
+.smart-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    border-bottom: 3px solid #ffffff;
+    padding-bottom: 6px;
+    cursor: pointer;
+}
+
+.smart-cta-arrow {
+    font-size: 24px;
+}
+
+/* --------- IMAGINE --------- */
+
+.smart-image {
+    flex: 1 1 50%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.smart-image img {
+    max-width: 880px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* --------- CAPTION --------- */
+
+.smart-caption {
+    max-width: var(--container-max-width);
+    margin: 32px auto 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: var(--font-weight-semibold);
+}
+
+/* --------- RESPONSIVE --------- */
+
+@media (max-width: 992px) {
+    .smart-container {
+        flex-direction: column;
+        text-align: left;
+    }
+
+    .smart-image {
+        justify-content: center;
+    }
+
+    .smart-image img {
+        max-width: 360px;
+    }
+}
+
+@media (max-width: 576px) {
+    .smart-title {
+        font-size: 34px;
+    }
+
+    .smart-cta {
+        font-size: 20px;
+    }
+}
+
+/* ================== PROGRAMARE INTERVENTIE ================== */
+
+.booking-section {
+    padding: 80px 0 100px;
+    background: var(--color-primary-blue);
+    display: flex;
+    justify-content: center;
+}
+
+.booking-card {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #005499;
+    border-radius: 24px;
+    padding: 32px 32px 28px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Header */
+
+.booking-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.booking-label {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.booking-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.booking-header-icons {
+    margin-top: 6px;
+    display: flex;
+    gap: 12px;
+}
+
+/* Placeholder vizual pentru icon-uri SVG */
+.booking-icon-placeholder {
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Formular */
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.booking-row {
+    display: flex;
+    gap: 16px;
+}
+
+.booking-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.booking-field-full {
+    flex: 1 1 100%;
+}
+
+.booking-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.booking-field input,
+.booking-field textarea {
+    width: 100%;
+    border-radius: 10px;
+    border: none;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.booking-field input::placeholder,
+.booking-field textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.booking-field input:focus,
+.booking-field textarea:focus {
+    outline: none;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+        0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Acțiuni */
+
+.booking-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.booking-btn-primary {
+    border: none;
+    border-radius: 999px;
+    padding: 12px 28px;
+    background: #ffd700;
+    color: #005499;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.booking-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+}
+
+.booking-btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: #25d366;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.booking-btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+}
+.booking-wa-icon img {
+    width: 24px;   /* sau cât vrei */
+    height: 24px;
+    display: block;
+}
+
+.booking-wa-icon {
+    font-size: 18px;
+    /* poți înlocui cu SVG WhatsApp ulterior */
+}
+
+.booking-info {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive doar pentru secțiunea asta */
+
+@media (max-width: 768px) {
+    .booking-card {
+        padding: 24px 18px 20px;
+    }
+
+    .booking-row {
+        flex-direction: column;
+    }
+
+    .booking-actions {
+        align-items: flex-start;
+    }
+}
+
+/*
+  Stiluri pentru secțiunea „Bonusuri” și pentru footer.
+  Acestea folosesc variabilele CSS definite în fișierul principal styles.css pentru
+  culori, spațiere și tipografie. Dacă variabilele nu sunt disponibile,
+  puteți ajusta valorile după necesități.
+*/
+
+/* ------------------------------ Bonus Section ------------------------------ */
+.bonus-section {
+    background: var(--color-secondary-blue, #00437e);
+    padding: 100px 0;
+    color: var(--color-text-white, #ffffff);
+}
+
+.bonus-container {
+    max-width: var(--container-max-width, 1200px);
+    margin: 0 auto;
+    display: flex;
+    gap: var(--spacing-2xl, 64px);
+    padding: 0 var(--spacing-lg, 32px);
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.bonus-cards {
+    display: flex;
+    gap: var(--spacing-lg, 32px);
+    flex-wrap: wrap;
+}
+
+.bonus-card {
+    background: var(transparent);
+    border-radius: var(--border-radius-lg, 24px);
+    padding: var(--spacing-lg, 32px);
+    width: 260px;
+    height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Placeholder pentru pictograme – utilizatorul va înlocui aceste div-uri cu SVG-uri */
+/* Stil generic pentru toate imaginile, sigur pentru layout */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Icon-uri în general (ex. cele din navbar) */
+.bonus-icon {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+}
+
+/* Icon-urile mari doar în cardurile de bonus */
+.bonus-card .bonus-icon {
+    width: 560px;
+    /* sau cât vrei tu */
+    max-width: 80vw;
+    height: auto;
+}
+
+
+
+.bonus-card-title {
+    font-size: 36px;
+    font-weight: var(--font-weight-extrabold, 800);
+    color: var(--color-accent-yellow, #FFD700);
+    margin-bottom: var(--spacing-xs, 8px);
+}
+
+.bonus-card-text {
+    font-size: 18px;
+    font-weight: var(--font-weight-bold, 700);
+    color: var(--color-text-white, #ffffff);
+    line-height: 1.3;
+}
+
+.bonus-content {
+    max-width: 600px;
+    flex: 1;
+}
+
+.bonus-heading {
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: var(--font-weight-extrabold, 800);
+    line-height: 1.2;
+    margin-bottom: var(--spacing-xl, 48px);
+    color: var(--color-text-white, #ffffff);
+    text-transform: uppercase;
+}
+
+.bonus-cta-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md, 24px);
+    flex-wrap: wrap;
+}
+
+.bonus-cta {
+    display: inline-block;
+    padding: 16px 32px;
+    background: var(--color-accent-pink, #FF1654);
+    color: var(--color-text-white, #ffffff);
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: var(--font-weight-semibold, 600);
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: var(--shadow-medium, 0 8px 24px rgba(0, 0, 0, 0.15));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bonus-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(255, 22, 84, 0.5);
+}
+
+.bonus-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 32px;
+    font-weight: var(--font-weight-extrabold, 800);
+    color: var(--color-accent-yellow, #FFD700);
+}
+
+.bonus-rating .rating-star {
+    font-size: 32px;
+    line-height: 1;
+}
+
+/* ------------------------------ Footer ------------------------------ */
+.site-footer {
+    background: var(--color-primary-blue, #005499);
+    padding: var(--spacing-xl, 48px) 0;
+    color: var(--color-text-white, #ffffff);
+    font-size: 16px;
+}
+
+.footer-container {
+    max-width: var(--container-max-width, 1200px);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2xl, 64px);
+    padding: 0 var(--spacing-lg, 32px);
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.footer-branding {
+    flex: 1 1 200px;
+}
+
+.footer-logo img {
+    width: 160px;
+    height: auto;
+}
+
+.footer-links,
+.footer-social {
+    flex: 1 1 180px;
+}
+
+.footer-links h4,
+.footer-social h4 {
+    font-size: 20px;
+    font-weight: var(--font-weight-extrabold, 800);
+    margin-bottom: var(--spacing-sm, 16px);
+    text-transform: uppercase;
+}
+
+.footer-links ul,
+.footer-social ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li,
+.footer-social li {
+    margin-bottom: var(--spacing-xs, 8px);
+}
+
+.footer-links a,
+.footer-social a {
+    color: var(--color-text-white, #ffffff);
+    font-size: 16px;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.footer-links a:hover,
+.footer-social a:hover {
+    opacity: 0.8;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: var(--spacing-lg, 32px);
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ------------------------------ Responsive ------------------------------ */
+@media (max-width: 992px) {
+    .bonus-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .bonus-cards {
+        justify-content: center;
+        margin-bottom: var(--spacing-xl, 48px);
+    }
+
+    .bonus-content {
+        max-width: 100%;
+    }
+
+    .bonus-cta-rating {
+        justify-content: center;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-links,
+    .footer-social {
+        flex: 1 1 100%;
+        margin-top: var(--spacing-lg, 32px);
+    }
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+/* 1440px and below */
+@media (max-width: 1440px) {
+    .hero-container {
+        padding: 0 var(--spacing-lg);
+    }
+}
+
+/* 1200px - Large tablets */
+@media (max-width: 1200px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .hero-title,
+    .hero-subtitle,
+    .hero-tagline {
+        text-align: center;
+    }
+
+    .hero-divider {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .badge-preturi {
+        right: auto;
+        left: 50%;
+        transform: translateX(200px) rotate(-5deg);
+    }
+
+    .hero-visual {
+        height: 500px;
+    }
+
+    .hero-image-main {
+        width: 380px;
+        height: 480px;
+    }
+
+    .hero-image-main img {
+        margin-right: 200px;
+    }
+
+    .feature-badge {
+        transform: scale(0.9);
+    }
+}
+
+/* 992px - Tablets */
+@media (max-width: 992px) {
+    :root {
+        --font-size-hero-title: clamp(48px, 8vw, 64px);
+        --font-size-hero-subtitle: clamp(20px, 4vw, 28px);
+    }
+
+    .nav-menu {
+        gap: var(--spacing-md);
+    }
+
+    .hero-visual {
+        height: 480px;
+    }
+
+    .hero-image-main {
+        width: 400px;
+        height: 450px;
+    }
+
+    .hero-image-main img {
+        width: 150%;
+        margin-right: 250px;
+    }
+
+    .feature-badge {
+        transform: scale(0.85);
+    }
+
+    .feature-badge-1 {
+        top: 30px;
+        right: -10px;
+    }
+
+    .feature-badge-2 {
+        top: 220px;
+        right: 5px;
+    }
+
+    .feature-badge-3 {
+        bottom: 80px;
+        right: 15px;
+    }
+
+    .badge-preturi {
+        transform: translateX(180px) rotate(-5deg) scale(0.9);
+    }
+
+    .experience-section {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .experience-image-main {
+        width: 420px;
+        height: 420px;
+    }
+
+    .phone-button {
+        font-size: 28px;
+        min-width: 240px;
+        height: 64px;
+        padding: 18px 40px;
+    }
+
+    .play-button {
+        width: 70px;
+        height: 70px;
+    }
+
+    .glass-navbar {
+        top: 16px;
+        width: calc(100% - 32px);
+    }
+
+    .glass-navbar-menu {
+        gap: 24px;
+    }
+
+    .glass-navbar-menu a {
+        font-size: 14px;
+    }
+}
+
+/* 768px - Small tablets / large phones */
+@media (max-width: 768px) {
+    .hero {
+        padding: 0 var(--spacing-sm);
+    }
+
+    .hero-nav {
+        flex-direction: column;
+        height: auto;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm) 0;
+    }
+
+    .logo-placeholder {
+        width: 50px;
+        height: 65px;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--spacing-md);
+        font-size: 16px;
+    }
+
+    .hero-container {
+        padding-top: var(--spacing-md);
+        gap: var(--spacing-lg);
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding: 0 var(--spacing-sm);
+    }
+
+    .badge-preturi {
+        width: 100px;
+        height: 100px;
+        top: -10px;
+        left: 50%;
+        transform: translateX(120px) rotate(-5deg);
+    }
+
+    .badge-preturi .badge-text {
+        font-size: 12px;
+    }
+
+    .hero-title {
+        font-size: clamp(40px, 10vw, 56px);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .hero-subtitle {
+        font-size: clamp(20px, 5vw, 28px);
+    }
+
+    .hero-divider {
+        width: 180px;
+    }
+
+    .cta-button {
+        width: 200px;
+        height: 44px;
+        font-size: 28px;
+    }
+
+    .hero-visual {
+        height: 420px;
+        margin-top: var(--spacing-md);
+    }
+
+    .hero-image-main {
+        width: 350px;
+        height: 400px;
+    }
+
+    .hero-image-main img {
+        width: 145%;
+        margin-right: 150px;
+        margin-bottom: 30px;
+    }
+
+    .feature-badge {
+        gap: 8px;
+    }
+
+    .feature-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .feature-text-1,
+    .feature-text-2,
+    .feature-text-3 {
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .feature-badge-1 {
+        top: 15px;
+        right: -5px;
+    }
+
+    .feature-badge-2 {
+        top: 170px;
+        right: 0;
+    }
+
+    .feature-badge-3 {
+        bottom: 90px;
+        right: 5px;
+    }
+
+    .badge-garantie {
+        width: 110px;
+        height: 75px;
+        bottom: 20px;
+    }
+
+    .badge-garantie .badge-text {
+        font-size: 12px;
+    }
+
+    .deco-shape {
+        transform: scale(0.6);
+        opacity: 0.4;
+    }
+
+    .deco-shape-1 {
+        top: 40px;
+        left: 10px;
+    }
+
+    .deco-shape-2 {
+        top: 120px;
+        left: 5px;
+    }
+
+    .deco-shape-3 {
+        bottom: 150px;
+        left: 15px;
+    }
+
+    .deco-shape-4 {
+        bottom: 80px;
+        right: 10px;
+    }
+
+    .deco-lightning {
+        transform: scale(0.7);
+    }
+
+    .deco-lightning-1 {
+        top: 80px;
+        right: 20px;
+    }
+
+    .deco-lightning-2 {
+        bottom: 200px;
+        left: 10px;
+    }
+
+    .glass-navbar {
+        top: 12px;
+        width: calc(100% - 24px);
+    }
+
+    .glass-navbar-container {
+        padding: 10px 16px;
+    }
+
+    .glass-navbar-toggle {
+        display: flex;
+    }
+
+    .glass-navbar-menu {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 16px;
+
+        background: rgba(0, 84, 153, 0.95);
+        backdrop-filter: blur(30px) saturate(200%);
+        -webkit-backdrop-filter: blur(30px) saturate(200%);
+
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 16px;
+
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-20px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-navbar-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .glass-navbar-menu li {
+        width: 100%;
+    }
+
+    .glass-navbar-menu a {
+        display: block;
+        padding: 16px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-navbar-menu li:last-child a {
+        border-bottom: none;
+    }
+
+    .glass-navbar-cta {
+        display: none;
+    }
+}
+
+/* 576px - Mobile */
+@media (max-width: 576px) {
+    :root {
+        --spacing-xl: 32px;
+        --spacing-2xl: 48px;
+    }
+
+    .hero {
+        padding: 0 var(--spacing-sm);
+    }
+
+    .hero-nav {
+        padding: var(--spacing-xs) 0;
+    }
+
+    .logo-placeholder {
+        width: 45px;
+        height: 60px;
+    }
+
+    .nav-menu {
+        gap: var(--spacing-sm);
+        font-size: 14px;
+    }
+
+    .nav-menu a {
+        padding: var(--spacing-xs);
+    }
+
+    .hero-container {
+        gap: var(--spacing-md);
+        padding-top: var(--spacing-sm);
+    }
+
+    .hero-content {
+        padding: 0;
+    }
+
+    .badge-preturi {
+        width: 80px;
+        height: 80px;
+        top: -5px;
+        transform: translateX(90px) rotate(-5deg);
+    }
+
+    .badge-preturi .badge-text {
+        font-size: 10px;
+    }
+
+    .hero-title {
+        font-size: clamp(36px, 12vw, 48px);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .hero-subtitle {
+        font-size: clamp(18px, 6vw, 24px);
+    }
+
+    .hero-divider {
+        width: 140px;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .hero-tagline {
+        font-size: 16px;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .cta-button {
+        width: 180px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    .hero-visual {
+        height: 350px;
+        margin-top: var(--spacing-sm);
+    }
+
+    .hero-image-main {
+        width: 280px;
+        height: 320px;
+    }
+
+    .hero-image-main img {
+        width: 140%;
+        margin-right: 100px;
+        margin-bottom: 20px;
+    }
+
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .feature-text-1,
+    .feature-text-2,
+    .feature-text-3 {
+        font-size: 13px;
+        line-height: 1.1;
+    }
+
+    .feature-badge-1 {
+        top: 10px;
+        right: -8px;
+    }
+
+    .feature-badge-2 {
+        top: 135px;
+        right: -5px;
+    }
+
+    .feature-badge-3 {
+        bottom: 75px;
+        right: 0;
+    }
+
+    .badge-garantie {
+        width: 90px;
+        height: 60px;
+        bottom: 15px;
+    }
+
+    .badge-garantie .badge-text {
+        font-size: 10px;
+    }
+
+    .deco-shape {
+        transform: scale(0.5);
+        opacity: 0.3;
+    }
+
+    .deco-shape-1,
+    .deco-shape-2 {
+        top: 30px;
+        left: 5px;
+    }
+
+    .deco-shape-3 {
+        bottom: 100px;
+        left: 10px;
+    }
+
+    .deco-shape-4 {
+        bottom: 60px;
+        right: 5px;
+    }
+
+    .deco-lightning {
+        transform: scale(0.6);
+        opacity: 0.5;
+    }
+
+    .deco-lightning-1 {
+        top: 60px;
+        right: 10px;
+    }
+
+    .deco-lightning-2 {
+        bottom: 150px;
+        left: 5px;
+    }
+
+    .glass-navbar {
+        top: 8px;
+        width: calc(100% - 16px);
+    }
+
+    .glass-navbar-container {
+        padding: 8px 12px;
+    }
+
+    .glass-navbar-logo .logo-placeholder {
+        width: 40px;
+        height: 50px;
+    }
+}
+
+/* 480px - Extra Small Mobile */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .cta-button {
+        width: 160px;
+        height: 38px;
+        font-size: 22px;
+    }
+
+    .hero-visual {
+        height: 300px;
+    }
+
+    .hero-image-main {
+        width: 240px;
+        height: 280px;
+    }
+
+    .hero-image-main img {
+        width: 135%;
+        margin-right: 70px;
+    }
+
+    .feature-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .feature-text-1,
+    .feature-text-2,
+    .feature-text-3 {
+        font-size: 12px;
+    }
+
+    .badge-preturi {
+        width: 70px;
+        height: 70px;
+        transform: translateX(70px) rotate(-5deg);
+    }
+
+    .badge-preturi .badge-text {
+        font-size: 9px;
+    }
+
+    .badge-garantie {
+        width: 80px;
+        height: 55px;
+    }
+
+    .badge-garantie .badge-text {
+        font-size: 9px;
+    }
+}
+
+/* ============================================
+   Responsive - Experience Section
+   ============================================ */
+
+/* 1200px - Large tablets */
+@media (max-width: 1200px) {
+    .experience-container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+
+    .experience-visual {
+        order: 2;
+        min-height: 400px;
+    }
+
+    .experience-content {
+        order: 1;
+        text-align: center;
+        padding-left: 0;
+    }
+
+    .experience-label::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .experience-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .experience-actions {
+        justify-content: center;
+    }
+
+    .experience-image-main {
+        width: 500px;
+        height: 500px;
+    }
+}
+
+/* 768px - Small tablets / large phones */
+@media (max-width: 768px) {
+    .experience-section {
+        padding: var(--spacing-xl) var(--spacing-sm);
+    }
+
+    .experience-title {
+        font-size: clamp(36px, 8vw, 48px);
+    }
+
+    .experience-description {
+        font-size: 16px;
+    }
+
+    .experience-actions {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .experience-image-main {
+        width: 360px;
+        height: 360px;
+    }
+
+    .phone-button {
+        font-size: 26px;
+        min-width: 220px;
+        height: 60px;
+        padding: 16px 36px;
+    }
+}
+
+/* 576px - Mobile */
+@media (max-width: 576px) {
+    .experience-section {
+        padding: var(--spacing-lg) var(--spacing-sm);
+        min-height: auto;
+    }
+
+    .experience-visual {
+        min-height: 280px;
+    }
+
+    .experience-label {
+        font-size: 16px;
+    }
+
+    .experience-title {
+        font-size: clamp(28px, 9vw, 40px);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .experience-description {
+        font-size: 15px;
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .phone-button {
+        font-size: 22px;
+        min-width: 200px;
+        height: 54px;
+        padding: 14px 32px;
+    }
+
+    .play-button {
+        width: 60px;
+        height: 60px;
+    }
+
+    .play-icon {
+        font-size: 22px;
+    }
+
+    .experience-image-main {
+        width: 280px;
+        height: 280px;
+    }
+}
+
+/* 480px - Extra Small Mobile */
+@media (max-width: 480px) {
+    .experience-title {
+        font-size: 26px;
+    }
+
+    .experience-description {
+        font-size: 14px;
+    }
+
+    .phone-button {
+        font-size: 20px;
+        min-width: 180px;
+        height: 50px;
+        padding: 12px 28px;
+    }
+
+    .play-button {
+        width: 55px;
+        height: 55px;
+    }
+
+    .play-icon {
+        font-size: 20px;
+    }
+
+    .experience-image-main {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+/* ============================================
+   Glass Navbar (Liquid Glass Effect)
+   ============================================ */
+
+/* ====================== NAVBAR LIQUID GLASS ====================== */
+
+:root {
+    /* ajustabile după gust */
+    --nav-glass-bg: rgba(255, 255, 255, 0.12);
+    --nav-glass-highlight: rgba(255, 255, 255, 0.75);
+    --nav-glass-border: rgba(255, 255, 255, 0.28);
+    --nav-glass-text: #ffffff;
+}
+
+/* Bara în sine (poziționată sus, centrată) */
+.glass-navbar {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 48px);
+    max-width: 1000px;
+    z-index: 1000;
+    pointer-events: none;
+    /* ca să nu blocheze scroll-ul pe lângă ea */
+}
+
+/* Container cu efectul de sticlă */
+.glass-navbar-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    pointer-events: auto;
+    /* elementele din interior sunt clickable */
+
+    /* glassmorphism */
+    background: var(--nav-glass-bg);
+    backdrop-filter: blur(11px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--nav-glass-border);
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25),
+        inset 1px 1px 0 var(--nav-glass-highlight);
+
+    color: var(--nav-glass-text);
+    transition: all 0.55s cubic-bezier(0.575, 0.885, 0.32, 1.8);
+}
+
+/* Efect mai puternic după scroll (script.js adaugă .scrolled) */
+
+
+/* ---------- LOGO ---------- */
+
+.navbar-logo-svg {
+    width: 36px;
+    /* ajustezi după preferință */
+    height: auto;
+    display: block;
+}
+
+.glass-navbar-svg .logo-placeholder {
+    width: 32px;
+    height: 52px;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #ffd700, #ff1654);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- MENIU ---------- */
+
+.glass-navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+    margin-top: -15px;
+    padding: 0;
+}
+
+.glass-navbar-menu li {
+    position: relative;
+}
+
+.glass-navbar-menu a {
+    position: relative;
+    font-size: 22px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--nav-glass-text);
+    padding: 0px 0;
+    letter-spacing: 0.02em;
+    transition: color 0.25s ease;
+}
+
+/* underline fluid */
+.glass-navbar-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffffff, #b1a6a9);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+    transition: width 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.6);
+}
+
+.glass-navbar-menu a:hover {
+    color: #e2bbd6;
+}
+
+.glass-navbar-menu a:hover::after {
+    width: 100%;
+}
+
+/* ---------- CTA „Sună acum” ---------- */
+
+.glass-navbar-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff1654, #fb4268);
+    box-shadow: 0 8px 20px rgba(251, 66, 104, 0.55);
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.glass-navbar-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(251, 66, 104, 0.8);
+    opacity: 1;
+}
+
+/* ---------- TOGGLE MOBIL ---------- */
+
+.glass-navbar-toggle {
+    border: none;
+    background: transparent;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px;
+    cursor: pointer;
+}
+
+.glass-navbar-toggle span {
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--nav-glass-text);
+    transition: all 0.25s ease;
+}
+
+.glass-navbar-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.glass-navbar-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.glass-navbar-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+    .glass-navbar-container {
+        padding: 8px 16px;
+        gap: 16px;
+    }
+
+    .glass-navbar-menu {
+        display: none;
+    }
+
+    .glass-navbar-menu.active {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        margin-top: 10px;
+        padding: 12px 16px;
+        border-radius: 18px;
+        background: rgba(0, 84, 153, 0.98);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .glass-navbar-menu li {
+        width: 100%;
+    }
+
+    .glass-navbar-menu a {
+        display: block;
+        width: 100%;
+    }
+
+    .glass-navbar-toggle {
+        display: flex;
+    }
+}
